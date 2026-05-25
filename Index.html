@@ -658,12 +658,39 @@ formData.append("email", user.email);
 formData.append("score", totalScore);
 formData.append("maturity", maturityLevel);
 
-fetch("/", {
+fetch("https://hook.us2.make.com/afe54q8hgaedv9e7hgo0gmb0ywf9gb4h", {
   method: "POST",
   headers: {
-    "Content-Type": "application/x-www-form-urlencoded"
+    "Content-Type": "application/json"
   },
-  body: new URLSearchParams(formData).toString()
+  body: JSON.stringify({
+    name: user.name,
+    title: user.title,
+    email: user.email,
+
+    total_score: totalScore,
+    max_score: 90,
+
+    maturity_level: maturityLevel,
+    maturity_description: maturityDescription,
+
+    strongest_area: strongest.name,
+    strongest_score: strongest.score,
+
+    biggest_gap: weakest.name,
+    biggest_gap_score: weakest.score,
+
+    recommendation: weakest.recommendation,
+
+    strategy_score: dimensionScores[0].score,
+    leadership_score: dimensionScores[1].score,
+    data_technology_score: dimensionScores[2].score,
+    process_workflow_score: dimensionScores[3].score,
+    people_adoption_score: dimensionScores[4].score,
+    governance_score: dimensionScores[5].score,
+
+    submitted_at: new Date().toISOString()
+  })
 });
 
 results.innerHTML = `
